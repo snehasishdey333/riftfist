@@ -2,6 +2,8 @@
 
 Riftfist is a first-person shadowboxing game. Pick a timed cardio drill or spar against a reactive sparring partner.
 
+![Riftfist in first-person boxing mode, with gloves raised, a sparring partner in the cage, and training controls below](image.png)
+
 ## Run locally
 
 Requires Node.js 20 or newer. For a fresh checkout, run the following commands from this folder.
