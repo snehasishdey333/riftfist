@@ -23,7 +23,7 @@ test('React round controls and one-sided kicks work in the built app', async t =
     scale(x) { direction *= Math.sign(x); },
     createRadialGradient() { return { addColorStop() {} }; },
     drawImage(sprite) {
-      if (sprite.src === '/assets/kick.png') kicks.push(direction);
+      if (sprite.src === './assets/kick.png') kicks.push(direction);
     },
   }, { get: (object, key) => object[key] ?? (() => {}) });
   window.HTMLCanvasElement.prototype.getContext = () => context;

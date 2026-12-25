@@ -106,7 +106,7 @@ button:disabled { cursor: wait; opacity: .65; }
 .arena-art, #scene, .match-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
 .arena-art {
   background: linear-gradient(180deg, #100c24b0, transparent 29%, transparent 70%, #0d0b18b0),
-    url("/assets/gym.jpg") center 56% / cover;
+    url("./assets/gym.jpg") center 56% / cover;
 }
 .arena-art::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 100px #09091e80; }
 #scene { display: block; }

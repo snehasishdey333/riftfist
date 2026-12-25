@@ -7,7 +7,8 @@
     "start": "node server.mjs",
     "test": "node --test",
     "setup-camera": "node setup-camera.mjs",
-    "build": "esbuild src/main.jsx --bundle --jsx=automatic --format=esm --external:/runtime/* --minify --outfile=dist/game.js",
+    "build": "esbuild src/main.jsx --bundle --jsx=automatic --format=esm --minify --outfile=dist/game.js",
+    "build:site": "npm run setup-camera && npm run build && node build-site.mjs",
     "prestart": "npm run build",
     "pretest": "npm run build"
   },

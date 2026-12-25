@@ -1,5 +1,9 @@
 # Riftfist
 
+**[Play Riftfist in your browser](https://snehasishdey333.github.io/riftfist/)**
+
+Play with keyboard or touch, or select **Enable camera** for motion tracking. Camera access is optional. Tracking runs on your device.
+
 Riftfist is a first-person shadowboxing game. Pick a timed cardio drill or spar against a reactive sparring partner.
 
 ![Riftfist in first-person boxing mode, with gloves raised, a sparring partner in the cage, and training controls below](image.png)
@@ -15,6 +19,10 @@ npm start
 ```
 
 Open [Riftfist on localhost](http://127.0.0.1:4173/) in Chrome. The first two commands install the dependencies and download the camera models once. You can skip `npm run setup-camera` for keyboard play. After setup, run `npm start` to build and serve the game.
+
+## Web build
+
+Run `npm run build:site` after `npm ci` to prepare the static site in `site/`. This includes the camera models and both WebAssembly builds. GitHub Pages serves the contents of this directory from the root of the `gh-pages` branch. Publish a new build to that branch after testing changes on `main`.
 
 ## React app
 

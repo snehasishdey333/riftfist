@@ -1,13 +1,15 @@
+const runtime = new URL('./runtime', document.baseURI).href;
+const visionBundle = runtime + '/vision_bundle.js';
 const MODELS = {
-  hands: '/runtime/hand_landmarker.task',
-  pose: '/runtime/pose_landmarker_lite.task',
+  hands: runtime + '/hand_landmarker.task',
+  pose: runtime + '/pose_landmarker_lite.task',
 };
 const SETUP_MESSAGE = 'Camera setup is missing. Run npm ci and npm run setup-camera.';
 const READ_INTERVALS = { hands: 39, pose: 30 };
 
 async function createDetectors() {
-  const { FilesetResolver, HandLandmarker, PoseLandmarker } = await import('/runtime/vision_bundle.mjs');
-  const files = await FilesetResolver.forVisionTasks('/runtime');
+  const { FilesetResolver, HandLandmarker, PoseLandmarker } = await import(visionBundle);
+  const files = await FilesetResolver.forVisionTasks(runtime);
   const options = kind => ({
     baseOptions: { modelAssetPath: MODELS[kind], delegate: 'CPU' },
     runningMode: 'VIDEO',
@@ -58,7 +60,7 @@ export class Camera {
     this.session = session;
     this.onStatus('loading');
     try {
-      const paths = ['/runtime/vision_bundle.mjs', ...Object.values(MODELS)];
+      const paths = [visionBundle, ...Object.values(MODELS)];
       const files = await Promise.all(paths.map(path => fetch(path, { method: 'HEAD' })));
       if (files.some(file => !file.ok)) throw new Error(SETUP_MESSAGE);
       if (this.session !== session) return;

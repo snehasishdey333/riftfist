@@ -50,9 +50,9 @@ function targetPoint(view, height, pose, aim, zone) {
 }
 
 export class ArenaRenderer {
-  rival = sprite('/assets/trainer.png');
-  openHand = sprite('/assets/open.png');
-  elbow = sprite('/assets/elbow.png');
+  rival = sprite('./assets/trainer.png');
+  openHand = sprite('./assets/open.png');
+  elbow = sprite('./assets/elbow.png');
   joints = {};
   pan = { x: 0, y: 0 };
   kickLeg = null;
@@ -62,11 +62,11 @@ export class ArenaRenderer {
   setPartner(name) {
     if (name === this.partner) return;
     this.partner = name;
-    this.sheet = sprite('/assets/' + name + '.png');
+    this.sheet = sprite('./assets/' + name + '.png');
   }
 
-  glove = sprite('/assets/mitt.png');
-  shin = sprite('/assets/kick.png');
+  glove = sprite('./assets/mitt.png');
+  shin = sprite('./assets/kick.png');
   effects = [];
 
   constructor(canvas, backdrop) {
